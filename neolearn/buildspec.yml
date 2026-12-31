@@ -1,0 +1,22 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - python -m pip install --upgrade pip
+      - python -m pip install -r backend/requirements.txt
+      - python -m pip install pytest httpx
+
+  build:
+    commands:
+      - python -m pytest -v --junitxml=pytest-report.xml
+
+reports:
+  pytest_reports:
+    files:
+      - pytest-report.xml
+    base-directory: .
+    file-format: JUNITXML
