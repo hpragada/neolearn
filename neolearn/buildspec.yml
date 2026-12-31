@@ -7,12 +7,12 @@ phases:
       python: 3.12
     commands:
       - python -m pip install --upgrade pip
-      - python -m pip install -r backend/requirements.txt
+      - python -m pip install -r neolearn/backend/requirements.txt
       - python -m pip install pytest httpx
 
   build:
     commands:
-      - python -m pytest -v --junitxml=pytest-report.xml
+      - python -m pytest neolearn/tests -v --junitxml=pytest-report.xml
 
 reports:
   pytest_reports:
